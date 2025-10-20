@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minhas Tarefas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Minhas Tarefas</h1>
+
+        <!-- Formulário para adicionar tarefa -->
+        <form action="/add" method="POST">
+            <input type="text" name="task" placeholder="Nova tarefa" required>
+            <input type="text" name="description" placeholder="Descrição (opcional)">
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <!-- Lista de tarefas -->
+        <ul>
+            {% for task in tasks %}
+            <li class="{{ 'done' if task['done'] else '' }}">
+                <div class="task-text">
+                    <strong>{{ task['task'] }}</strong>
+                    {% if task['description'] %}
+                    <p>{{ task['description'] }}</p>
+                    {% endif %}
+                </div>
+                <div class="actions">
+                    {% if not task['done'] %}
+                    <a href="/done/{{ task['id'] }}" title="Marcar como concluída">✅</a>
+                    {% endif %}
+                    <a href="/delete/{{ task['id'] }}" title="Deletar tarefa">❌</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <footer>
+            <p>Desenvolvido por David Barbosa - 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
